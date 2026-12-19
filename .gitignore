@@ -29,3 +29,6 @@ tmp/
 # Local patch backups
 *.bak
 *.bak.*
+
+# Repository-local private runtime and research outputs (venvs, logs, sidecars, reports)
+.agrandiz/
