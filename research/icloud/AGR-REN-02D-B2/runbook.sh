@@ -80,7 +80,14 @@ export AGR_ICLOUD_USERNAME
     exit $rc
   } 2>&1 | tee >(xclip -selection clipboard)
 )
-echo "PIPESTATUS_PATH_A=$?"
+path_a_status=$?
+echo "PIPESTATUS_PATH_A=$path_a_status"
+if [ "$path_a_status" -ne 0 ]; then
+  # Path B reuses the same session; never contact Apple again after a Path A failure.
+  echo "PATH_B=NOT_RUN (Path A failed; STOP)" | tee >(xclip -selection clipboard)
+  unset AGR_ICLOUD_USERNAME
+  exit "$path_a_status"
+fi
 
 # ---------- Path B: library probe (repository-local venv) ----------
 (
