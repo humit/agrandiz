@@ -1,0 +1,2 @@
+class PyiCloudFailedLoginException(Exception):
+    pass
